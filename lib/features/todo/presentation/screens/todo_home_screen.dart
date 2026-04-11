@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../application/todo_providers.dart';
-import '../widgets/empty_todo_view.dart';
 import '../widgets/todo_input_dialog.dart';
 import '../widgets/todo_list_view.dart';
 
@@ -12,17 +11,16 @@ class TodoHomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final todos = ref.watch(todoListProvider);
+    final todoActions = ref.read(todoListProvider.notifier);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('To Do App'),
       ),
-      body: todos.isEmpty
-          ? const EmptyTodoView()
-          : TodoListView(
-              items: todos,
-              onDelete: (id) => ref.read(todoListProvider.notifier).removeTodo(id),
-            ),
+      body: TodoListView(
+        items: todos,
+        onDelete: todoActions.removeTodo,
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showInputDialog(context, ref),
         child: const Icon(Icons.add),
@@ -36,14 +34,10 @@ class TodoHomeScreen extends ConsumerWidget {
       builder: (context) => const TodoInputDialog(),
     );
 
-    if (title == null || title.trim().isEmpty || !context.mounted) {
+    if (!context.mounted || title == null) {
       return;
     }
 
-    ref.read(todoListProvider.notifier).addTodo(title.trim());
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Add feature will be completed next step.')),
-    );
+    ref.read(todoListProvider.notifier).addTodo(title);
   }
 }

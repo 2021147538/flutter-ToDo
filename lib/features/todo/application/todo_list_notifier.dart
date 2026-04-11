@@ -9,10 +9,20 @@ class TodoListNotifier extends Notifier<List<TodoItem>> {
   }
 
   void addTodo(String title) {
-    // Placeholder for next step: add feature implementation.
+    final trimmedTitle = title.trim();
+    if (trimmedTitle.isEmpty) {
+      return;
+    }
+
+    final todo = TodoItem(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      title: trimmedTitle,
+    );
+
+    state = [...state, todo];
   }
 
   void removeTodo(String id) {
-    // Placeholder for next step: delete feature implementation.
+    state = state.where((todo) => todo.id != id).toList();
   }
 }

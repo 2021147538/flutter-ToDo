@@ -14,11 +14,14 @@ class TodoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      title: Text(item.title),
-      trailing: IconButton(
-        onPressed: onDelete,
-        icon: const Icon(Icons.delete_outline),
+    return Card(
+      child: ListTile(
+        title: Text(item.title),
+        trailing: IconButton(
+          onPressed: onDelete,
+          tooltip: 'Delete to-do',
+          icon: const Icon(Icons.delete_outline),
+        ),
       ),
     );
   }

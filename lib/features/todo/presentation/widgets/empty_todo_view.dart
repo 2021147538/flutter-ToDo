@@ -6,7 +6,13 @@ class EmptyTodoView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(
-      child: Text('No to-dos yet. Tap + to add your first task.'),
+      child: Padding(
+        padding: EdgeInsets.all(24),
+        child: Text(
+          'No to-dos yet. Tap + to add your first task.',
+          textAlign: TextAlign.center,
+        ),
+      ),
     );
   }
 }

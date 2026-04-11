@@ -10,6 +10,15 @@ class TodoInputDialog extends StatefulWidget {
 class _TodoInputDialogState extends State<TodoInputDialog> {
   final TextEditingController _controller = TextEditingController();
 
+  void _submit() {
+    final value = _controller.text.trim();
+    if (value.isEmpty) {
+      Navigator.of(context).pop();
+      return;
+    }
+    Navigator.of(context).pop(value);
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -23,10 +32,11 @@ class _TodoInputDialogState extends State<TodoInputDialog> {
       content: TextField(
         controller: _controller,
         autofocus: true,
+        textInputAction: TextInputAction.done,
         decoration: const InputDecoration(
           hintText: 'Enter to do title',
         ),
-        onSubmitted: (value) => Navigator.of(context).pop(value),
+        onSubmitted: (_) => _submit(),
       ),
       actions: [
         TextButton(
@@ -34,7 +44,7 @@ class _TodoInputDialogState extends State<TodoInputDialog> {
           child: const Text('Cancel'),
         ),
         FilledButton(
-          onPressed: () => Navigator.of(context).pop(_controller.text),
+          onPressed: _submit,
           child: const Text('Add'),
         ),
       ],
